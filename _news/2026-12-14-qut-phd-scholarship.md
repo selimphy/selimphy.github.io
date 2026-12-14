@@ -1,6 +1,6 @@
 ---
 title: "PhD Scholarship at Queensland University of Technology (QUT)"
-date: 2026-12-14 00:00:00 +1000
+date: 2026-07-06 00:00:00 +1000
 summary: "Awarded a fully funded PhD scholarship at Queensland University of Technology (QUT), Australia, to pursue research in computational materials science."
 ---
 
