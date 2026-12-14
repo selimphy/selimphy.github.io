@@ -1,223 +1,82 @@
 ---
-layout: none
+layout: site
+title: Research
 ---
 
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research | Selim Reza</title>
+<header class="page-heading"><p class="eyebrow">Research & publications</p><h1>Research</h1><p class="lead">Connecting atomic-scale structure to electronic, optical and vibrational properties through first-principles simulations.</p></header>
+<section class="card"><h2>Research themes</h2><div class="theme-grid"><article><h3>Structural stability</h3><p>Pressure-induced phase transitions and phonons in Zn₂V₂O₇ and Cd₂V₂O₇.</p></article><article><h3>Electronic & optical properties</h3><p>Band structure, density of states and optical spectra using DFT and GW/QSGW.</p></article><article><h3>Scientific computing</h3><p>Reproducible Linux/HPC workflows for simulation, analysis and visualization.</p></article></div></section>
+<section class="card"><h2>Research snapshots</h2><div class="gallery"><figure><img src="/assets/images/research/crystal-zn2v2o7.png" alt="Crystal structure of zinc pyrovanadate" loading="lazy"><figcaption>Crystal structure of Zn₂V₂O₇</figcaption></figure><figure><img src="/assets/images/research/workflow-hpc.png" alt="DFT, QSGW and phonon simulation workflow" loading="lazy"><figcaption>First-principles simulation workflow</figcaption></figure></div></section>
+<section class="card">
+<h2 id="publications">Publications</h2>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<ol>
 
-<style>
-/* Page-only helpers (kept small & safe) */
-.hero{
-  display:flex;
-  gap:14px;
-  align-items:flex-start;
-  flex-wrap:wrap;
-}
-.badges{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
-.badge{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:6px 10px;
-  border-radius:999px;
-  border:1px solid var(--border);
-  background:rgba(56,189,248,.08);
-  color:var(--accent);
-  font-weight:700;
-  font-size:.85rem;
-}
+<li>
+S. Reza, M. Maaza, and S. Islam,  
+“A computational study of the thortveitite structure of zinc pyrovanadate, Zn₂V₂O₇, under pressure”,  
+<em>RSC Advances</em>, 2023, 13, 17212–17221.  
+<br>
+<a href="https://doi.org/10.1039/D3RA02426A" target="_blank" rel="noopener">
+<i class="fa-solid fa-link"></i> DOI
+</a>
+</li>
 
-/* 2-image gallery */
-.gallery{
-  display:grid;
-  grid-template-columns:repeat(2, 1fr);
-  gap:14px;
-}
-.figure{
-  border:1px solid var(--border);
-  border-radius:16px;
-  overflow:hidden;
-  background:rgba(15,23,42,.55);
-}
-.figure img{
-  width:100%;
-  height:230px;
-  object-fit:cover;
-  display:block;
-}
-.caption{
-  padding:10px 12px 12px;
-  color:var(--muted);
-  font-size:.92rem;
-  line-height:1.5;
-}
-.caption strong{color:var(--text); font-weight:800;}
+<li>
+M. N. Jahid, S. Reza, M. Maaza, and M. S. Islam,  
+“Pressure effects of the thortveitite structure of cadmium pyrovanadate Cd₂V₂O₇”,  
+<em>Journal of Solid State Chemistry</em>, 2025, 343, 125162.  
+<br>
+<a href="https://doi.org/10.1016/j.jssc.2024.125162" target="_blank" rel="noopener">
+<i class="fa-solid fa-link"></i> DOI
+</a>
+</li>
 
-.kv{
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:14px;
-  background:rgba(15,23,42,.55);
-}
-.kv h3{
-  margin:0 0 8px;
-  color:var(--accent);
-  font-size:1.05rem;
-}
-.kv ul{margin:0; padding-left:18px;}
-.kv li{margin:6px 0;}
+<li>
+A. Rahman, S. Reza, M. N. Jahid, M. A. R. Sarker, Y. Inagaki, T. Kawae, M. Maaza, and M. S. Islam,  
+“Comprehensive approach on La₁−xPbxMnO₃ (0.2 ≤ x ≤ 0.5) perovskites synthesized by solid state reaction technique”,  
+<em>Journal of Alloys and Compounds</em>, 2025, 1010, 177373.  
+<br>
+<a href="https://doi.org/10.1016/j.jallcom.2024.177373" target="_blank" rel="noopener">
+<i class="fa-solid fa-link"></i> DOI
+</a>
+</li>
 
-.publist{
-  margin:0;
-  padding-left:18px;
-  line-height:1.85;
-}
-.publist li{ margin:10px 0; }
-.doi{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  margin-top:6px;
-  padding:6px 10px;
-  border-radius:999px;
-  border:1px solid var(--border);
-  background:rgba(148,163,184,.08);
-  color:var(--accent);
-  font-weight:700;
-  font-size:.88rem;
-}
-.doi:hover{ background:rgba(56,189,248,.10); text-decoration:none; }
+</ol>
 
-@media (max-width: 900px){
-  .gallery{grid-template-columns:1fr;}
-  .figure img{height:220px;}
-}
-</style>
-</head>
-
-<body class="page-inner">
-
-{% include nav.html %}
-
-<div class="wrap">
-
-  {% include sidebar.html %}
-
-  <main>
-
-    <!-- Overview -->
-    <section class="card">
-      <div class="hero">
-        <div style="flex:1 1 520px;">
-          <h1>Research</h1>
-          <p>
-            My research focuses on <strong>computational materials physics</strong>, where I use first-principles methods
-            to understand how structural changes (especially <strong>phase transitions</strong>) modify the
-            <strong>electronic structure</strong> and <strong>optical properties</strong> of functional oxide materials.
-            A major theme in my work is connecting atomic-scale structure (crystal symmetry, bonding, distortions)
-            to measurable properties such as band gaps, density of states, and optical spectra.
-          </p>
-          <p class="small">
-            Methods: DFT • GW/QSGW • phonons • structure–property relationships • HPC workflows
-          </p>
-
-          <div class="badges">
-            <span class="badge"><i class="fa-solid fa-atom"></i> Phase transitions</span>
-            <span class="badge"><i class="fa-solid fa-wave-square"></i> Electronic structure</span>
-            <span class="badge"><i class="fa-solid fa-eye"></i> Optical properties</span>
-            <span class="badge"><i class="fa-solid fa-server"></i> HPC automation</span>
-          </div>
-        </div>
-
-        <div class="kv" style="flex:1 1 260px;">
-          <h3>Current interests</h3>
-          <ul>
-            <li>Zn₂V₂O₇ / Cd₂V₂O₇ pyrovanadates</li>
-            <li>DFT → GW/QSGW accuracy</li>
-            <li>Structure–property mapping</li>
-            <li>Phonons and stability</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Research visuals -->
-    <section class="card">
-      <h2>Research snapshots</h2>
-      <hr class="thin">
-
-      <div class="gallery">
-
-        <div class="figure">
-          <img src="/assets/images/research/crystal-zn2v2o7.png" alt="Crystal structure (Zn2V2O7)">
-          <div class="caption">
-            <strong>Crystal structure</strong><br>
-            Atomic-scale structure view (unit cell / polyhedra). I use structure analysis to connect symmetry changes to physical properties.
-          </div>
-        </div>
-
-        <div class="figure">
-          <img src="/assets/images/research/workflow-hpc.png" alt="DFT-QSGW-Phonons workflow">
-          <div class="caption">
-            <strong>Workflow</strong><br>
-            Reproducible pipeline: structure → DFT → QSGW → phonons → plots & analysis (Python/gnuplot) on Linux/HPC.
-          </div>
-        </div>
-
-      </div>
-
-      <p class="small" style="margin-top:12px;">
-        Images are stored in <code>assets/images/research/</code>.
-      </p>
-    </section>
-
-    <!-- Publications -->
-    <section class="card">
-      <h2>Publications</h2>
-      <hr class="thin">
-
-      <ol class="publist">
-
+</section>
+<section class="card">
+      <h2>Research Experience</h2>
+      <ul>
         <li>
-          <strong>RSC Advances (2023)</strong> — Zn₂V₂O₇ under pressure<br>
-          <a class="doi" href="https://doi.org/10.1039/D3RA02426A" target="_blank">
-            <i class="fa-solid fa-link"></i> 10.1039/D3RA02426A
-          </a>
+          <strong>Kanazawa University</strong>, Kanazawa, Japan — Theoretical and Computational Nanoscience Lab
+          <span class="small">(2023 – 2025)</span><br>
+          • First-principles investigations of phase transitions in zinc pyrovanadate<br>
+          • DFT and QSGW using Ecalj; Quantum ESPRESSO and Phonopy for electronic/optical/phonon properties<br>
+          • Linux/HPC workflows and data visualization using Python (NumPy, Pandas, Matplotlib), VESTA, and Gnuplot
         </li>
-
         <li>
-          <strong>Journal of Solid State Chemistry (2025)</strong> — Cd₂V₂O₇ pressure effects<br>
-          <a class="doi" href="https://doi.org/10.1016/j.jssc.2024.125162" target="_blank">
-            <i class="fa-solid fa-link"></i> 10.1016/j.jssc.2024.125162
-          </a>
+          <strong>University of Rajshahi</strong>, Rajshahi, Bangladesh — Materials Science Lab
+          <span class="small">(2021 – 2023)</span><br>
+          • First-principles studies of Zn₂V₂O₇ and Cd₂V₂O₇ pyrovanadates<br>
+          • DFT using Materials Studio (CASTEP)<br>
+          • Visualization and plotting using VESTA and OriginPro
         </li>
-
-        <li>
-          <strong>Journal of Alloys and Compounds (2025)</strong> — La₁−xPbxMnO₃ perovskites<br>
-          <a class="doi" href="https://doi.org/10.1016/j.jallcom.2024.177373" target="_blank">
-            <i class="fa-solid fa-link"></i> 10.1016/j.jallcom.2024.177373
-          </a>
-        </li>
-
-      </ol>
-
-      <p class="small" style="margin-top:12px;">
-        Full details are available in the <a href="/cv/">CV</a> page.
-      </p>
+      </ul>
     </section>
-
-  </main>
-
-</div>
-
-</body>
-</html>
+<section class="card">
+      <h2>Skills</h2>
+      <ul>
+        <li>
+          <strong>Simulation software:</strong><br>
+          • VASP (relaxation, energy calculations, band structure, DOS; pre/post-processing with VASPKIT)<br>
+          • Ecalj (house code), Quantum ESPRESSO, Phonopy, Materials Studio
+        </li>
+        <li>
+          <strong>Numerical analysis & visualization:</strong> NumPy, Pandas, Matplotlib, VESTA, Gnuplot, Origin
+        </li>
+        <li>
+          <strong>Writing & editing:</strong> MS Office, LaTeX (Overleaf), Vim
+        </li>
+      </ul>
+    </section>
 
