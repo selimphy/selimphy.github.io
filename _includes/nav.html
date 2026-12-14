@@ -1,9 +1,10 @@
-<div class="topbar">
-  <div class="inner nav">
-    <a href="/">About</a>
-    <a href="/education/">Education</a>
-    <a href="/research/">Research</a>
-    <a href="/cv/">CV</a>
-    <a href="/notes/">Notes</a>
-  </div>
-</div>
+<header class="topbar"><div class="inner">
+  <a class="brand" href="{{ '/' | relative_url }}">SR<span>.</span></a>
+  <nav class="nav" aria-label="Main navigation">
+    {% assign links = 'Home|/,Education|/education/,Research|/research/,CV|/cv/,Notes|/notes/' | split: ',' %}
+    {% for link in links %}
+      {% assign parts = link | split: '|' %}
+      <a href="{{ parts[1] | relative_url }}"{% if page.url == parts[1] %} aria-current="page"{% endif %}>{{ parts[0] }}</a>
+    {% endfor %}
+  </nav>
+</div></header>

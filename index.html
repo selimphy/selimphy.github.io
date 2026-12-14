@@ -1,162 +1,30 @@
 ---
-layout: none
+layout: site
+title: Home
+body_class: page-about
 ---
 
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Selim Reza | Computational Materials Physics</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-<style>
-.home-intro{
-  display:grid;
-  grid-template-columns:1.1fr .9fr;
-  gap:16px;
-}
-.home-box{
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:16px;
-  background:rgba(15,23,42,.45);
-}
-.home-box h3{
-  margin:0 0 10px;
-  color:var(--accent);
-  font-size:1.05rem;
-}
-.quick-list{
-  margin:0;
-  padding-left:18px;
-}
-.quick-list li{
-  margin:8px 0;
-}
-.newsItem{
-  padding:14px 0;
-  border-top:1px solid var(--border);
-}
-.newsItem:first-child{
-  border-top:none;
-  padding-top:0;
-}
-.newsTitle{
-  font-weight:800;
-  margin-top:4px;
-}
-.newsSummary{
-  margin-top:6px;
-  color:var(--muted);
-  font-size:.96rem;
-  line-height:1.65;
-}
-.section-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-}
-.section-head .small{
-  margin:0;
-}
-@media (max-width: 900px){
-  .home-intro{
-    grid-template-columns:1fr;
-  }
-}
-</style>
-</head>
-
-<body class="page-about">
-
-{% include nav.html %}
-
-<div class="wrap">
-
-  {% include sidebar.html %}
-
-  <main>
-
-    <section class="card">
-      <div class="section-head">
-        <h2>About Me</h2>
-      </div>
-      <hr class="thin">
-
-      <p>
-        I am a researcher in <strong>computational materials physics</strong> with academic training in physics
-        and computational science. My work focuses on using <strong>first-principles methods</strong> to study
-        how crystal structure, symmetry, and phase transitions influence the electronic and optical properties
-        of functional materials.
-      </p>
-
-      <p>
-        I am currently pursuing my <strong>M.Sc. in Computational Science at Kanazawa University, Japan</strong>,
-        where I work in the <strong>Theoretical and Computational Nanoscience Lab</strong>. My present research
-        centers on zinc pyrovanadates and related oxide materials, with particular interest in
-        <strong>DFT</strong>, <strong>QSGW</strong>, phonons, and structure–property relationships.
-      </p>
-
-      <div class="home-intro" style="margin-top:16px;">
-
-        <div class="home-box">
-          <h3>Research focus</h3>
-          <ul class="quick-list">
-            <li>Phase transitions in oxide materials</li>
-            <li>Electronic structure from DFT and QSGW</li>
-            <li>Optical properties and spectral interpretation</li>
-            <li>Phonon calculations and structural stability</li>
-          </ul>
-        </div>
-
-        <div class="home-box">
-          <h3>Tools & methods</h3>
-          <ul class="quick-list">
-            <li>VASP, Ecalj, Quantum ESPRESSO, Phonopy</li>
-            <li>Python: NumPy, Pandas, Matplotlib</li>
-            <li>Linux and HPC workflow development</li>
-            <li>Visualization with VESTA, Jmol, and gnuplot</li>
-          </ul>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="section-head">
-        <h2>News</h2>
-        <p class="small">Recent updates and milestones</p>
-      </div>
-      <hr class="thin">
-
-      {% assign items = site.news | sort: "date" | reverse %}
-      {% if items.size == 0 %}
-        <p class="small">No news yet. Add files in <code>_news/</code> to update this section automatically.</p>
-      {% else %}
-        <div class="news">
-          {% for n in items limit:5 %}
-            <div class="newsItem">
-              <div class="small">{{ n.date | date: "%B %d, %Y" }}</div>
-              <div class="newsTitle">
-                <a href="{{ n.url }}">{{ n.title }}</a>
-              </div>
-              {% if n.summary %}
-                <div class="newsSummary">{{ n.summary }}</div>
-              {% endif %}
-            </div>
-          {% endfor %}
-        </div>
-      {% endif %}
-    </section>
-
-  </main>
-
-</div>
-
-</body>
-</html>
+<header class="hero-card">
+  <p class="eyebrow">Research portfolio</p>
+  <h1>Computational<br>materials physics.</h1>
+  <p class="lead">Exploring the relationship between atomic structure and material properties using first-principles modelling and scientific computing.</p>
+  <div class="actions"><a class="button primary" href="/research/">Explore research <span aria-hidden="true">↗</span></a><a class="button" href="/cv/CV_Selim_Reza.pdf">Download CV</a></div>
+</header>
+<section class="card">
+  <h2>About me</h2>
+  <p>My academic background spans physics and computational science at the University of Rajshahi, Bangladesh, and Kanazawa University, Japan. My research has examined phase transitions, electronic structure and optical properties in functional oxide materials.</p>
+  <p>Learn more about my <a href="/education/">academic training</a>, <a href="/research/">research and publications</a>, or <a href="/notes/">technical notes</a>.</p>
+</section>
+<section class="card">
+  <div class="section-head"><h2>Latest news</h2><span class="small">Updates & milestones</span></div>
+  {% assign items = site.news | sort: 'date' | reverse %}
+  {% for n in items limit:5 %}
+    <article class="newsItem">
+      <time class="small" datetime="{{ n.date | date_to_xmlschema }}">{{ n.date | date: '%d %b %Y' }}</time>
+      <h3><a href="{{ n.url | relative_url }}">{{ n.title | escape }}</a></h3>
+      {% if n.summary %}<p>{{ n.summary | escape }}</p>{% endif %}
+    </article>
+  {% else %}
+    <p class="small">No updates published yet.</p>
+  {% endfor %}
+</section>

@@ -1,51 +1,9 @@
 ---
-layout: none
+layout: site
 ---
-
-<!doctype html>
-<html lang="en">
-  <script>
-  window.MathJax = {
-    tex: {
-      inlineMath: [['$', '$'], ['\\(', '\\)']],
-      displayMath: [['$$', '$$'], ['\\[', '\\]']]
-    }
-  };
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ page.title }} | Selim Reza</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-</head>
-
-<body>
-
-{% include nav.html %}
-
-<div class="wrap">
-
-  {% include sidebar.html %}
-
-  <main>
-    <section class="card">
-      <h1>{{ page.title }}</h1>
-      <p class="small">
-        {% if page.date %}{{ page.date | date: "%B %d, %Y" }}{% endif %}
-        {% if page.tags %} • {{ page.tags | join: " • " }}{% endif %}
-      </p>
-
-      <div class="note-body">
-        {{ content }}
-      </div>
-    </section>
-  </main>
-
-</div>
-
-</body>
-</html>
+<article class="card note-article">
+  <p class="eyebrow">{% if page.collection == 'news' %}<a href="/">Home / News</a>{% else %}<a href="/notes/">All notes</a>{% endif %}</p>
+  <h1>{{ page.title | escape }}</h1>
+  <p class="small">{% if page.date %}{{ page.date | date: '%d %b %Y' }}{% endif %}{% if page.tags %} · {{ page.tags | join: ' · ' | escape }}{% endif %}</p>
+  <div class="note-body">{{ content }}</div>
+</article>
